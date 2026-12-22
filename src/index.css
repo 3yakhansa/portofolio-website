@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@theme {
+  --color-aqua: #bdedf2;
+  --color-skyblue: #65b9e8;
+  --color-leaf: #9ad66d;
+  --color-cloud: #e9faf8;
+  --color-ocean: #19465b;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "DM Serif Display", serif;
+  --font-tech: "Space Grotesk", sans-serif;
+}
+:root { --ease: cubic-bezier(.22, 1, .36, 1); }
+body { color: var(--color-ocean); min-height: 100vh; background: #bdedf2; }
+h1, h2 { font-family: var(--font-display); }
+a, button { cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-ocean); outline-offset: 3px; }
+@utility label { font-family: var(--font-tech); font-size: .9rem; }
+@utility glass {
+  background: rgb(255 255 255 / .55);
+  border: 1px solid white;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgb(25 70 91 / .14), inset 0 1px 0 white;
+}
+@supports not (backdrop-filter: blur(1px)) { .glass { background: rgb(255 255 255 / .92); } }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { overflow-x: hidden; position: relative; isolation: isolate; }
+.line { display: block; animation: rise .8s var(--ease) backwards; }
+.timeline::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 5px; width: 3px; background: var(--color-leaf); }
+@supports (animation-timeline: view()) {
+  .timeline::before { transform-origin: top; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+}
+.aquarium { animation: float 7s ease-in-out infinite alternate; }
+.swim { animation: swim 4s ease-in-out infinite alternate; }
+.bubbles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bubble { position: absolute; top: 100%; border-radius: 50%; border: 1px solid rgb(255 255 255 / .95);
+  background: radial-gradient(circle at 30% 28%, white 0 8%, transparent 30%), radial-gradient(circle, transparent 52%, rgb(101 185 232 / .45) 72%, white);
+  animation: bubble-up linear infinite; }
+#intro .bubbles { z-index: 0; }
+@keyframes bubble-up {
+  from { transform: translate(0, 0); }
+  25% { transform: translate(18px, -30vh); }
+  50% { transform: translate(-14px, -60vh); }
+  75% { transform: translate(16px, -90vh); }
+  to { transform: translate(0, -125vh); }
+}
+
+/* Text and card motion */
+.hero-in { animation: rise .8s var(--ease) backwards; }
+.wait { opacity: 0; }
+.show { animation: rise .7s var(--ease) backwards; }
+.locked .show { animation-play-state: paused; }
+h1 .line, h2 { background: linear-gradient(105deg, var(--color-ocean) 40%, #2f9fd6 50%, var(--color-ocean) 60%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 .line { padding-bottom: .14em; margin-bottom: -.14em; animation: rise .8s var(--ease) backwards, gloss 7s 1.5s ease-in-out infinite; }
+h2 { padding-bottom: .14em; }
+h2.show { animation: rise .7s var(--ease) backwards, gloss 2.5s .3s ease-in-out; }
+.card { position: relative; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .45) 50%, transparent 60%); transform: translateX(-100%); }
+.card:hover::after { transform: translateX(100%); transition: transform .9s var(--ease); }
+@keyframes gloss { 0%, 55% { background-position: 100% 0; } 90%, 100% { background-position: 0 0; } }
+/* Animated scene */
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(#2b97e8, #6cc4f5 28%, #d9f4ff 58%); }
+.scene > *, .swimmer, .caustics { position: absolute; }
+.sun { background: radial-gradient(circle, white 12%, rgb(255 255 255 / .55) 28%, transparent 66%); animation: glow 5s ease-in-out infinite alternate; }
+.cloud { left: 0; animation: drift linear infinite; }
+.globe { animation: float 8s ease-in-out infinite alternate; }
+.disc { animation: spin 18s linear infinite; }
+.sea { background: linear-gradient(#35bfe6, #5fd6ee 45%, #c4f7f4); }
+.waves { animation: waves 12s linear infinite; }
+.caustics { inset: 0 -460px; opacity: .55; animation: caustics 24s linear infinite;
+  background:
+    radial-gradient(ellipse 45% 18% at 30% 40%, rgb(255 255 255 / .7), transparent 70%) 0 0 / 230px 92px,
+    radial-gradient(ellipse 30% 14% at 70% 65%, rgb(255 255 255 / .6), transparent 70%) 40px 20px / 153px 71px,
+    radial-gradient(ellipse 22% 10% at 50% 30%, rgb(255 255 255 / .8), transparent 70%) 10px 50px / 115px 57px; }
+.swimmer { left: 0; animation: cross linear infinite; }
+.swimmer.reverse { animation-name: cross-back; }
+.reverse svg { scale: -1 1; }
+.wiggle { display: block; width: 100%; animation: swim 2.5s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-30rem); } to { transform: translateX(110vw); } }
+@keyframes cross { from { transform: translateX(-12rem); } to { transform: translateX(105vw); } }
+@keyframes cross-back { from { transform: translateX(105vw); } to { transform: translateX(-12rem); } }
+@keyframes waves { to { transform: translateX(-25%); } }
+@keyframes caustics { to { transform: translateX(460px); } }
+@keyframes glow { to { transform: scale(1.12); } }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+#intro { display: none; }
+.locked body { overflow: hidden; }
+.locked #root > :is(header, main, footer) { visibility: hidden; }
+.locked:has(#intro.leaving) #root > :is(header, main, footer) { visibility: visible; }
+.locked #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 40; overflow-y: auto; padding: 1.25rem;
+  transition: opacity .7s var(--ease), transform .7s var(--ease); }
+#intro.leaving { opacity: 0; transform: translateY(-40px); pointer-events: none; }
+#intro::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .8) 50%, transparent 65%); transform: translateX(-100%); }
+#intro.leaving::after { transform: translateX(100%); transition: transform .7s var(--ease); }
+.boot { position: fixed; inset: 0; z-index: 2; pointer-events: none; display: grid; place-content: center; justify-items: center; gap: 1rem; background: linear-gradient(#19465b, #65b9e8); color: white; animation: boot .9s var(--ease) forwards; }
+.boot i { display: block; width: 8rem; height: 3px; background: white; transform-origin: left; animation: load .6s var(--ease) both; }
+.lock { animation: rise .7s var(--ease) .4s backwards; }
+.locked #home * { animation-play-state: paused; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); filter: blur(4px); } }
+@keyframes swim { to { transform: translateX(14px) translateY(-5px); } }
+@keyframes float { to { transform: translateY(-16px) rotate(5deg); } }
+@keyframes draw { from { transform: scaleY(0); } }
+@keyframes load { from { transform: scaleX(0); } }
+@keyframes boot { 0%, 60% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@media (max-width: 640px) { .bubble:nth-child(even) { display: none; } .glass { backdrop-filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .boot, .bubbles, .swimmer { display: none; }
+  h1 .line, h2 { color: var(--color-ocean); }
+}
