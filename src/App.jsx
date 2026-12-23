@@ -152,7 +152,19 @@ export default function App() {
             ))}
           </div>
           <h3 className="font-display text-2xl mt-12 mb-3">Certificates</h3>
-          <ul className="grid sm:grid-cols-2 gap-4">{certificates.map((c) => <li key={c} className={skillBox}>{c}</li>)}</ul>
+          <ul className="grid sm:grid-cols-2 gap-4">
+            {certificates.map((c) => (
+              <li key={c.name} className={skillBox}>
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noreferrer" className="block underline underline-offset-4">
+                    {c.name}
+                  </a>
+                ) : (
+                  c.name
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="experience" className={panel}>

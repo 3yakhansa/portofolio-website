@@ -29,11 +29,12 @@ export const skills = {
   'Teamwork': ['Leadership', 'Communication', 'Coordination'],
   'Languages': ['Indonesian (native)', 'English (limited working)', 'German (A2)'],
 }
+
 export const certificates = [
-  'Generative AI Fundamentals (Dicoding)',
-  'Machine Learning for Beginners (Dicoding)',
-  'Prompt Engineering for Software Developers (Dicoding)',
-  'Git and GitHub Basics (Dicoding)',
-  'Goethe-Zertifikat A2 (Goethe-Institut)',
+  { name: 'Generative AI Fundamentals (Dicoding)', url: 'https://www.dicoding.com/certificates/MRZMVNV8LZYQ' },
+  { name: 'Machine Learning for Beginners (Dicoding)', url: 'https://www.dicoding.com/certificates/6RPNO1YK5X2M' },
+  { name: 'Prompt Engineering for Software Developers (Dicoding)', url: 'https://www.dicoding.com/certificates/1RXYDM0VQXVM' },
+  { name: 'Git and GitHub Basics (Dicoding)', url: 'https://www.dicoding.com/certificates/2VX3VN93QPYQ' },
+  { name: 'Goethe-Zertifikat A2 (Goethe-Institut)', url: 'https://www.linkedin.com/in/triya-khairun-nisa-51340b326/overlay/Certifications/1430212923/treasury/?profileId=ACoAAFJJXR8BIAXM4b6vxzW_29CXM650KHfBjWA' },
 ]
 export const cv = './CV-Triya-Khairun-Nisa.pdf'
